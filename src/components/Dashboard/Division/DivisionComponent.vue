@@ -7,7 +7,7 @@
             <h3 class="sider">Dashboard > Division</h3>
           </div>
           <div class="col-sm-6 text-end" style="padding-top: 5px">
-            <a href="/dashboard/division/create" class="btn btn-outline-dark">Create New Division</a>
+            <router-link to="/dashboard/division/create" class="btn btn-primary">+ Create New Division</router-link>
           </div>
         </div>
         <hr />
@@ -25,8 +25,8 @@
           <tbody>
             <tr v-for="(item, i) in data" :key="item.id">
               <td>{{ i + 1 }}</td>
-              <td>{{ item.name }}'s Division</td>
-              <td>{{ item.count_member }} People's</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.count_member || 0 }} {{ item.count_member === 1 ? 'Person' : 'People' }}</td>
               <td>
                 <button type="button" class="btn btn-primary ms-1" @click="edit(item.id)">Edit</button>
                 <button type="button" class="btn btn-danger ms-1" @click="remove(item.id)">Delete</button>

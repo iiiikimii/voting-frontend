@@ -283,6 +283,68 @@ form {
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--border-light);
   animation: fadeInUp 0.5s ease;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Form Containers */
+.form-container {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Form Fields */
+.form-field {
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
 }
 
 @keyframes fadeInUp {
@@ -296,14 +358,12 @@ form {
   }
 }
 
-.form-field {
-  margin-bottom: 1.5rem;
-}
-
+/* Input fields - keep for backwards compatibility */
 input[type="text"],
 input[type="password"],
 input[type="email"],
 input[type="date"],
+input[type="datetime-local"],
 textarea,
 select {
   width: 100%;
@@ -328,6 +388,13 @@ select:focus {
 input::placeholder,
 textarea::placeholder {
   color: var(--text-muted);
+}
+
+input[readonly],
+textarea[readonly] {
+  background: var(--bg-secondary);
+  cursor: default;
+  opacity: 0.8;
 }
 
 /* Tables */
@@ -552,6 +619,19 @@ tbody td {
   
   form {
     padding: 1.5rem;
+    max-width: 100%;
+  }
+  
+  .form-container {
+    padding: 1rem;
+  }
+  
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
   }
 }
 

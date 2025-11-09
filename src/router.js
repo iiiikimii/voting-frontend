@@ -21,11 +21,16 @@ import TrashComponent from './components/Dashboard/Trash/TrashComponent';
 
 import UserDashboardComponent from './components/User/DashboardComponent';
 import VoteComponent from './components/User/Poll/VoteComponent';
+import LandingPage from './components/LandingPage';
 
 Vue.use(VueRouter)
 export default new VueRouter({
     mode: 'history',
     routes: [
+        {
+            path: "/",
+            component: LandingPage
+        },
         {
             path: "/login",
             component: LoginComponent

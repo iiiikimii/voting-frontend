@@ -222,11 +222,18 @@ export default {
 
 .form-container {
   padding: 2rem;
+  display: flex;
+  justify-content: center;
 }
 
 form {
+  width: 100%;
   max-width: 800px;
-  margin: 0 auto;
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
 }
 
 .form-field {

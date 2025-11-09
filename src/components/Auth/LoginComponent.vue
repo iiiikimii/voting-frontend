@@ -84,12 +84,26 @@ export default {
               if (meRes.data.success) {
                 localStorage.setItem('role', meRes.data.data.role);
               }
-              this.$router.push('/dashboard');
+              // Force navbar refresh
+              window.dispatchEvent(new Event('auth-changed'));
+              // Navigate based on role
+              const role = res.data.data.user.role;
+              if (role === 'admin') {
+                this.$router.push('/dashboard');
+              } else {
+                this.$router.push('/user');
+              }
             })
             .catch((err) => {
               console.error('Error getting user profile:', err);
               // Still proceed with navigation
-              this.$router.push('/dashboard');
+              window.dispatchEvent(new Event('auth-changed'));
+              const role = res.data.data.user.role;
+              if (role === 'admin') {
+                this.$router.push('/dashboard');
+              } else {
+                this.$router.push('/user');
+              }
             });
         }
       })
@@ -117,7 +131,12 @@ export default {
 
 .login-form {
   width: 100%;
-  max-width: 400px;
+  max-width: 450px;
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-light);
   animation: fadeInUp 0.6s ease;
 }
 
@@ -155,6 +174,32 @@ export default {
 
 .form-footer a:hover {
   color: var(--primary-dark);
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-field input::placeholder {
+  color: var(--text-muted);
 }
 
 .spinner-small {
